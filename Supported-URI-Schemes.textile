@@ -8,7 +8,7 @@ h3. SHA-1
 
 Example: <code>urn:sha1:NEMJDPPG5JPXP7LSYSZFJLNY2G4OP6TZ</code>
 
-The part after <code>urn:sha1:</code> is the "RFC3548":http://www.faqs.org/rfcs/rfc3548.html base 32 encoded SHA-1 sum of the blob.
+The part after <code>urn:sha1:</code> is the "RFC3548":http://www.faqs.org/rfcs/rfc3548.html base 32-encoded SHA-1 sum of the blob.
 
 This scheme is described on "Open-Content.net":http://open-content.net/specs/draft-jchapweske-caw-03.html .
 
@@ -39,10 +39,9 @@ These aren't really URIs, but ContentCouch will accept them in most places where
 <pre>(contentcouch.graphics.serialize-image
   (contentcouch.graphics.scale-image
     urn:sha1:NEMJDPPG5JPXP7LSYSZFJLNY2G4OP6TZ
-    scale="0.5"
-  )
+    scale="0.5")
   format="jpeg"
-  quality="10"
+  quality="85")
 )</pre>
 
 is equivalent to this active URI:
