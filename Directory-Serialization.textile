@@ -1,0 +1,46 @@
+[[Directories|Directory]] are converted to [[blobs|Blob]] by converting to RDF in a specific way.
+
+Here is an example of a serialized directory:
+
+<pre>
+<Directory xmlns="http://ns.nuke24.net/ContentCouch/" xmlns:dc="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<entries rdf:parseType="Collection">
+		<DirectoryEntry>
+			<name>build.sh</name>
+			<size>121</size>
+			<target rdf:resource="urn:sha1:RDPOYKPYC4SADHPWTCSBI5GUMTCCMDBV"/>
+			<targetType>Blob</targetType>
+			<dc:modified>2009-02-20 09:54:17</dc:modified>
+		</DirectoryEntry>
+		<DirectoryEntry>
+			<name>ext-lib</name>
+			<target rdf:resource="x-parse-rdf:urn:sha1:CBKXM6DYVMYNYF6YOVQQIRX5LAGWXRBL"/>
+			<targetType>Directory</targetType>
+			<dc:modified>2009-02-05 19:35:45</dc:modified>
+		</DirectoryEntry>
+		<DirectoryEntry>
+			<name>somethin.jpg</name>
+			<size>889793</size>
+			<target rdf:resource="urn:sha1:ZZZM7CV24GRYUNZFONLZP3RFVZ2MFJTX"/>
+			<targetType>Blob</targetType>
+			<dc:modified>2008-08-03 21:46:13</dc:modified>
+		</DirectoryEntry>
+		<DirectoryEntry>
+			<name>src</name>
+			<target rdf:resource="x-parse-rdf:urn:sha1:PTW4FTUBJEJQ2W6ASH3OXEJ5MU6AXWMW"/>
+			<targetType>Directory</targetType>
+			<dc:modified>2008-12-08 12:15:12</dc:modified>
+		</DirectoryEntry>
+	</entries>
+</Directory>
+</pre>
+
+Some of the specifics of this rdf-ification are:
+
+* Directory entries are sorted by name
+* RDF attributes are sorted by their full name (e.g. <code>dc:modified</code> expands to <code>http://purl.org/dc/terms/modified</code>, and therefore comes after <code>name</code>, which expands to <code>http://ns.nuke24.net/ContentCouch/name</code>)
+* XML namespace declarations are sorted by abbreviation - xmlns:dc comes before xmlns:rdf
+* Certain namespaces always map to a standard set of abbreviations (but these should only be listed if the namespaces are actually used):
+** <code>xmlns="http://ns.nuke24.net/ContentCouch/name"</code> - the default namespace
+** <code>xmlns:dc="http://purl.org/dc/terms/"</code>
+** <code>xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"</code>
