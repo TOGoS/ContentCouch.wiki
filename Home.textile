@@ -11,3 +11,5 @@ Directories are stored [[as RDF documents|Directory Serialization]] and referenc
   x-parse-rdf:urn:sha1:YYYYYY
 
 Access to files and directories, both in the repository and in the regular filesystem, is rigged up through a chain of Getters, which can be extended to support other URI forms.  Getters can also be hooked up to find files in remote locations, or conceivably even to generate data on the fly.
+
+ContentCouch can store and check out files by hardlinking (this should work both on UNIX-like systems and on NTFS under Windows, and is specified by passing the <code>-link</code> option to <code>store</code> and <code>checkout</code>), thereby requiring very little extra storage space even when a multi-gigabyte file is stored in the repository and checked out to several locations on the same disk.
