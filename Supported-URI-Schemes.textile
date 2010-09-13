@@ -1,0 +1,46 @@
+ContentCouch understands the following types of URIs
+
+h3. SHA-1
+
+Example: <code>urn:sha1:NEMJDPPG5JPXP7LSYSZFJLNY2G4OP6TZ</code>
+
+The part after <code>urn:sha1:</code> is the "RFC3548":http://www.faqs.org/rfcs/rfc3548.html base 32 encoded SHA-1 sum of the blob.
+
+This scheme is described on "Open-Content.net":http://open-content.net/specs/draft-jchapweske-caw-03.html .
+
+h3. Bitprint
+
+Equivalent to SHA-1 URNs if you ignore the part after the dot.
+
+This scheme is used by "Bitzi":http://bitzi.com/developer/bitprint .
+
+h3. Parse RDF
+
+Meaning: the object that you get by parsing the resource named by the URI that follows "x-parse-rdf:" as RDF.
+
+Example: <code>x-parse-rdf:urn:sha1:CBKXM6DYVMYNYF6YOVQQIRX5LAGWXRBL</code>
+
+This scheme is used to reference [[Directories|Directory Serialization]], [[Commits|Commit Serialization]], and possibly other objects.
+
+h3. Active
+
+Example: <pre>active:contentcouch.graphics.scale-image+operand@urn%3Asha1%3ANEMJDPPG5JPXP7LSYSZFJLNY2G4OP6TZ+scale@data%3A,0.5</pre>
+
+The Active URI scheme is also used by "NetKernel":http://en.wikipedia.org/wiki/NetKernel#Active_URI_Scheme
+
+h3. Pseudo-Active
+
+These aren't really URIs, but ContentCouch will accept them in most places where a URI would normally be required.  They are equivalent to Active URIs but are written in a Lisp-like syntax to make them more easily written and read by humans.  For example, the following:
+
+<pre>(contentcouch.graphics.serialize-image
+  (contentcouch.graphics.scale-image
+    urn:sha1:NEMJDPPG5JPXP7LSYSZFJLNY2G4OP6TZ
+    scale="0.5"
+  )
+  format="jpeg"
+  quality="10"
+)</pre>
+
+is equivalent to this active URI:
+
+<pre>active:contentcouch.graphics.serialize-image+format@data%3A,jpeg+operand@active%3Acontentcouch.graphics.scale-image%2Boperand%40urn%253Asha1%253ANEMJDPPG5JPXP7LSYSZFJLNY2G4OP6TZ%2Bscale%40data%253A,0.5+quality@data%3A,10</pre>
