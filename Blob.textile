@@ -1,0 +1,10 @@
+Blob is the abstract notion of a sequence of bytes, without specifying any concrete implementation.
+
+<pre>
+package contentcouch.value;
+
+public interface Blob {
+	public long getLength();
+	public byte[] getData(long offset, int length);
+}
+</pre>
