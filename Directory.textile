@@ -15,3 +15,5 @@ public interface Directory {
 	public Map getEntries();
 }
 </pre>
+
+See also [[Directory Serialization]]
