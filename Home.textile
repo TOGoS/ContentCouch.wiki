@@ -1,4 +1,4 @@
-ContentCouch is a system (a [[data model|Data Model]], [[a set of commands|Commands]] and other utilities) for identifying and storing files and directories by their content, thereby allowing you to create cheap snapshots of your filesystem which can be easily backed up and/or shared.
+ContentCouch is a system (a [[data model|Data Model]], a set of [[command-line utilities|Commands]], and a few other programs) for identifying and storing files and directories by their content, thereby allowing you to create cheap snapshots of your filesystem which can be easily backed up, synchronized, and shared.
 
 It is implemented in Java 1.4, with external dependencies (which are included in the repository) required only for certain features (httpclient for more advanced control of HTTP connections, winstone to contain the servlet, and commons-logging as a dependency of either of those).  Therefore it should be fairly simple to run ContentCouch on any computer with Java.
 
@@ -10,4 +10,4 @@ Directories are stored [[as RDF documents|Directory Serialization]] and referenc
 
   x-parse-rdf:urn:sha1:YYYYYY
 
-Access to files and directories, both in the repository and in the regular filesystem, is rigged up through a chain of Getters, which can be extended to support other URI forms pretty simply.  Getters can also be hooked up to find files in remote locations, or conceivably even to generate data on the fly.
+Access to files and directories, both in the repository and in the regular filesystem, is rigged up through a chain of Getters, which can be extended to support other URI forms.  Getters can also be hooked up to find files in remote locations, or conceivably even to generate data on the fly.
