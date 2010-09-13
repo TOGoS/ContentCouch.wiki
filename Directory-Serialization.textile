@@ -44,3 +44,5 @@ Some of the specifics of this rdf-ification are:
 ** <code>xmlns="http://ns.nuke24.net/ContentCouch/name"</code> - the default namespace
 ** <code>xmlns:dc="http://purl.org/dc/terms/"</code>
 ** <code>xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"</code>
+
+ContentCouch should be able to interpret RDF that is not encoded exactly by these standards, but by following them we can ensure that identical directories are encoded the same way, and thereby reduce the number of different representations of the same object that have to be stored.
