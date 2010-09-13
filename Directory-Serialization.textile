@@ -16,7 +16,6 @@ Here is an example of a serialized directory:
 			<name>ext-lib</name>
 			<target rdf:resource="x-parse-rdf:urn:sha1:CBKXM6DYVMYNYF6YOVQQIRX5LAGWXRBL"/>
 			<targetType>Directory</targetType>
-			<dc:modified>2009-02-05 19:35:45</dc:modified>
 		</DirectoryEntry>
 		<DirectoryEntry>
 			<name>somethin.jpg</name>
@@ -29,7 +28,6 @@ Here is an example of a serialized directory:
 			<name>src</name>
 			<target rdf:resource="x-parse-rdf:urn:sha1:PTW4FTUBJEJQ2W6ASH3OXEJ5MU6AXWMW"/>
 			<targetType>Directory</targetType>
-			<dc:modified>2008-12-08 12:15:12</dc:modified>
 		</DirectoryEntry>
 	</entries>
 </Directory>
@@ -44,5 +42,6 @@ Some of the specifics of this rdf-ification are:
 ** <code>xmlns="http://ns.nuke24.net/ContentCouch/name"</code> - the default namespace
 ** <code>xmlns:dc="http://purl.org/dc/terms/"</code>
 ** <code>xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"</code>
+* Do not store modification time of subdirectories
 
 ContentCouch should be able to interpret RDF that is not encoded exactly by these standards, but by following them we can ensure that identical directories are encoded the same way, and thereby reduce the number of different representations of the same object that have to be stored.
