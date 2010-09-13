@@ -1,1 +1,1 @@
-[[Supported URI Schemes]]
+#REDIRECT [[Supported URI Schemes]]
