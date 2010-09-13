@@ -1,8 +1,8 @@
+%{color:green}Note: I am currently working on a major overhaul of ContentCouch on the [[rra|RRA]] branch.  It is coming along well but due to my busy schedule is not yet as complete as what's on master; a few of of the commands are unimplemented, but it is now usable for most purposes (2009-06-23).%
+
 ContentCouch is a system (a [[data model|Data Model]], a set of [[command-line utilities|Commands]], and a few other programs) for identifying and storing files and directories by their content, thereby allowing you to create cheap snapshots of your filesystem which can be easily backed up, synchronized, and shared.
 
 It is implemented in Java 1.4, with external dependencies (which are included in the repository) required only for certain features (httpclient for more advanced control of HTTP connections, winstone to contain the servlet, and commons-logging as a dependency of either of those).  Therefore it should be fairly simple to run ContentCouch on any computer with Java.
-
-I am currently doing a magor overhaul of ContentCouch on the [[rra|RRA]] branch.  It is coming along well but due to my busy schedule is not yet as complete as what's on master (there is a new, very generic 'copy' command, but 'store', 'checkout', 'cache', etc. are not yet implemented)
 
 ContentCouch makes use of [[URNs|URIs]] to identify both files and directories.  Files are referenced with URIs of the form
 
