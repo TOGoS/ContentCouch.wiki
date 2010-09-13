@@ -38,6 +38,7 @@ Some of the specifics of this rdf-ification are:
 * Directory entries are sorted by name
 * RDF attributes are sorted by their full name (e.g. <code>dc:modified</code> expands to <code>http://purl.org/dc/terms/modified</code>, and therefore comes after <code>name</code>, which expands to <code>http://ns.nuke24.net/ContentCouch/name</code>)
 * XML namespace declarations are sorted by abbreviation - xmlns:dc comes before xmlns:rdf
+* Each level of sub-elements is indented one tab
 * Certain namespaces always map to a standard set of abbreviations (but these should only be listed if the namespaces are actually used):
 ** <code>xmlns="http://ns.nuke24.net/ContentCouch/name"</code> - the default namespace
 ** <code>xmlns:dc="http://purl.org/dc/terms/"</code>
