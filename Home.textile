@@ -13,3 +13,11 @@ Directories are stored [[as RDF documents|Directory Serialization]] and referenc
 Access to files and directories, both in the repository and in the regular filesystem, is rigged up through a set of RequestHandlers, which can be extended to support other URI forms.  RequestHandlers can also be hooked up to find files in remote locations, and even to generate data on the fly.
 
 ContentCouch can store and check out files by hardlinking (this should work both on UNIX-like systems and on NTFS under Windows, and is specified by passing the <code>-link</code> option to <code>store</code>, <code>checkout</code>, <code>cache</code>, and/or <code>copy</code>), thereby requiring very little extra storage space even when a multi-gigabyte file is stored in the repository and checked out to several locations on the same partition.
+
+h3. Current Limitations
+
+Currently, ContentCouch does not efficiently store multiple similar versions of a file, as each blob is stored in an individual, uncompressed file (this allow hardlinks to arbitrary blobs).  The proper solution, I think, is to use an underlying filesystem (such as ZFS) that can automatically share blocks between similar files (also making hardlinks unnecessary).
+
+The checkout command's idea of a merge is extremely naive - it simply copies any files from the source not existing in the destination folder, and will error (or ignore, if a certain option is given) if identically-named blobs with non-identical content are found.  More robust changeset merging is a mid-priority to-do item.
+
+If you have a small collection of files that change often, I recommend tracking them using a more mature DVCS such as Git.  If, however, you have a large and growing collection of files that take up a lot of space on disk and rarely change, ContentCouch may be just what you need, despite its limitations.
