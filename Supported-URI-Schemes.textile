@@ -18,13 +18,15 @@ Equivalent to SHA-1 URNs if you ignore the part after the dot.
 
 This scheme is used by "Bitzi":http://bitzi.com/developer/bitprint .
 
-h3. Parse RDF
+h3. RDF Subject
 
 Meaning: the object that you get by parsing the resource named by the URI that follows "x-parse-rdf:" as RDF.
 
-Example: <code>x-parse-rdf:urn:sha1:CBKXM6DYVMYNYF6YOVQQIRX5LAGWXRBL</code>
+Example: <code>x-rdf-subject:urn:sha1:CBKXM6DYVMYNYF6YOVQQIRX5LAGWXRBL</code>
 
 This scheme is used to reference [[Directories|Directory Serialization]], [[Commits|Commit Serialization]], and possibly other objects.
+
+<code>x-parse-rdf:</code> is also supported and means the same thing for backwards compatibility with earlier versions.
 
 h3. Active
 
