@@ -1,0 +1,10 @@
+Commands can be invoked on the command line by specifying the command after ccouch and any general options:
+
+  ccouch <general options, such as -repo> [subcommand] <command-specific options, such as -link>
+
+Most commands will respond with detailed usage information if passed <code>-h</code>
+
+* store [-link] <file|directory> ; store objects in the local repository and print out their names
+* checkout [-link] <source> <dest> ; write named objects to the local filesystem
+* id <file|directory> ; print out the name a file or directory could be accessed by if it were stored
+* rdfify [-nested] <dir> ; print out a directory's RDF representation
