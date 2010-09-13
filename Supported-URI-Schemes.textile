@@ -41,8 +41,7 @@ These aren't really URIs, but ContentCouch will accept them in most places where
     urn:sha1:NEMJDPPG5JPXP7LSYSZFJLNY2G4OP6TZ
     scale="0.5")
   format="jpeg"
-  quality="85")
-)</pre>
+  quality="85")</pre>
 
 is equivalent to this active URI:
 
