@@ -1,5 +1,9 @@
 ContentCouch understands the following types of URIs
 
+h3. HTTP
+
+h3. File
+
 h3. SHA-1
 
 Example: <code>urn:sha1:NEMJDPPG5JPXP7LSYSZFJLNY2G4OP6TZ</code>
