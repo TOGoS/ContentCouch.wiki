@@ -20,13 +20,13 @@ This scheme is used by "Bitzi":http://bitzi.com/developer/bitprint .
 
 h3. RDF Subject
 
-Meaning: the object that you get by parsing the resource named by the URI that follows "x-parse-rdf:" as RDF.
+Meaning: the object described by the blob of RDF at the URI following <code>x-rdf-subject:</code>
 
 Example: <code>x-rdf-subject:urn:sha1:CBKXM6DYVMYNYF6YOVQQIRX5LAGWXRBL</code>
 
 This scheme is used to reference [[Directories|Directory Serialization]], [[Commits|Commit Serialization]], and possibly other objects.
 
-<code>x-parse-rdf:</code> is also supported and means the same thing for backwards compatibility with earlier versions.
+<code>x-parse-rdf:</code> means the same thing and is supported for backwards compatibility with earlier versions of ContentCouch.
 
 h3. Active
 
