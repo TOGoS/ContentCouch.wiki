@@ -4,13 +4,11 @@ It is implemented in Java 1.4, with most dependencies included in the repository
 
 ContentCouch makes use of [[URNs|URIs]] to identify both files and directories.  Files are referenced with URIs of the form
 
-  urn:sha1:XXXXXX
+  @urn:sha1:XXXXXX@ or @urn:bitprint:XXXXX.YYYYY@
 
 Directories are stored [[as RDF documents|Directory Serialization]] and referenced with URIs of the form
 
-  x-parse-rdf:urn:sha1:YYYYYY
-
-Access to files and directories, both in the repository and in the regular filesystem, is rigged up through a set of RequestHandlers, which can be extended to support other URI forms.  RequestHandlers can also be hooked up to find files in remote locations, and even to generate data on the fly.
+  @x-rdf-subject:<RDF document URI>@ (ccouch also supports the older but equivalent style: @x-parse-rdf:urn:sha1:YYYYYY@)
 
 ContentCouch can store and check out files by hardlinking (this should work both on UNIX-like systems and on NTFS under Windows, and is specified by passing the <code>-link</code> option to <code>store</code>, <code>checkout</code>, <code>cache</code>, and/or <code>copy</code>), thereby requiring very little extra storage space even when a multi-gigabyte file is stored in the repository and checked out to several locations on the same partition.
 
