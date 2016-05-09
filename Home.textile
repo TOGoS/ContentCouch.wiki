@@ -2,6 +2,8 @@ ContentCouch is a system (a [[data model|Data Model]], a set of [[command-line u
 
 It is implemented in Java 1.4, with most dependencies included in the repository.  Therefore it should be fairly simple to run ContentCouch on any computer with Java.
 
+[[ContentCouch3|https://github.com/TOGoS/ContentCouch3/]] is contains additional tools for working with the same data structures and is meant to replace ContentCouch with a better-engineered codebase, but currently (2016) doesn't implement all of ContentCouch's features.
+
 ContentCouch makes use of [[URNs|URIs]] to identify both files and directories.  Files are referenced with URIs of the form
 
   @urn:sha1:XXXXXX@ or @urn:bitprint:XXXXX.YYYYY@
